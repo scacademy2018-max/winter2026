@@ -424,6 +424,39 @@ p{margin:0}
 .band-cta .t small{display:block;font-size:14px;font-weight:500;color:#d6e4f6;margin-top:6px}
 .band-cta .t b{color:var(--yellow)}
 .band-btns{display:flex;flex-wrap:wrap;gap:12px}
+/* 特典カード */
+.offer-card{background:var(--yellow);color:var(--ink);padding:18px 22px 16px;position:relative;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 6px var(--yellow),inset 0 0 0 7px rgba(14,20,32,.55)}
+.offer-card p{margin:0}
+.oc-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-weight:900;font-size:15px;letter-spacing:.04em}
+.oc-left{background:var(--ink);color:var(--yellow);font-size:13px;padding:3px 10px;letter-spacing:.06em}
+.oc-left:empty{display:none}
+.oc-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:4px!important}
+.oc-lbl{font-weight:900;font-size:clamp(17px,2.2vw,21px)}
+.oc-big{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.oc-num{font-family:var(--f-num);font-weight:700;font-size:clamp(64px,9vw,96px);line-height:.95;letter-spacing:-.01em;color:#c8102e}
+.oc-unit{font-weight:900;font-size:clamp(26px,3.6vw,38px);color:#c8102e}
+.oc-plus{display:flex;align-items:flex-start;gap:10px;border-top:2px dashed rgba(14,20,32,.45);padding-top:10px;margin-top:8px!important;font-weight:700;font-size:15px;line-height:1.55}
+.oc-plus b{font-family:var(--f-num);font-size:26px;font-weight:700;color:#c8102e;margin-left:4px;line-height:1}
+.oc-pl{flex:none;background:var(--ink);color:#fff;font-size:12px;font-weight:900;padding:3px 8px;margin-top:2px}
+/* 途中の申込ブロック */
+.mid-cta{background:var(--ice);border-block:1px solid var(--frost)}
+.mid-cta .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 44px;align-items:center;padding-block:44px}
+.mc-lead{grid-column:1/-1;font-family:var(--f-head);font-weight:900;font-size:clamp(20px,2.6vw,27px);line-height:1.5;margin:0;text-align:center}
+.mc-side{display:grid;gap:12px}
+.mc-side .btn{width:100%;font-size:17px;padding:18px 16px;white-space:nowrap}
+.mc-tel{margin:0;font-size:13px;color:var(--ink-2);text-align:center;line-height:1.7}
+.mc-tel a{font-family:var(--f-num);font-weight:700;font-size:22px;color:var(--ink);text-decoration:none;margin:0 4px}
+@media (max-width:760px){.mid-cta .wrap{grid-template-columns:1fr;padding-block:36px}.mc-side .btn{font-size:16px}}
+.apply-left .offer-card{margin:4px 0 6px}
+.band-cta .offer-card{flex:1 1 420px;max-width:560px}
+.band-cta .t2{flex-basis:100%;font-size:clamp(18px,2.3vw,22px);font-weight:900;line-height:1.55;margin:0}
+.band-cta .t2 p{margin:0}
+.band-cta .t2 small{display:block;font-size:14px;font-weight:500;color:#d6e4f6;margin-top:6px}
+.band-cta .t2 b{color:var(--yellow)}
+.band-btns{display:grid;gap:12px;flex:1 1 280px;max-width:380px}
+.band-btns .btn{width:100%}
+.fc-offer{flex-basis:100%;margin:0 0 -2px;text-align:center;font-size:13px;font-weight:900;letter-spacing:.03em}
+.fc-offer b{color:#c8102e;font-size:15px}
 .offer{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:900;background:#fff;color:var(--blue);padding:4px 12px;margin-bottom:10px;letter-spacing:.04em;margin-right:8px}
 .offer--dl{background:var(--ink);color:var(--yellow)}
 
@@ -547,7 +580,7 @@ footer .wrap{padding-block:30px 110px;display:flex;flex-wrap:wrap;justify-conten
 footer a{color:#fff}
 
 /* スマホ固定ボタン */
-.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);display:none;gap:10px;transform:translateY(110%);transition:transform .25s}
+.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:8px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);display:none;flex-wrap:wrap;gap:8px 10px;transform:translateY(110%);transition:transform .25s}
 .fixed-cta.show{transform:none}
 .fixed-cta .btn{flex:1;padding:15px 10px;font-size:15px;white-space:nowrap;gap:8px}
 .fixed-cta .line-mini{flex:none;display:grid;place-items:center;width:64px;background:#06c755;color:#fff;border-radius:4px;text-decoration:none;font-size:13px;font-weight:900}
@@ -635,15 +668,18 @@ footer a{color:#fff}
         <dd>無料相談（1時間）・無料体験授業＆面談（1時間半）</dd>
         <dt>締切</dt>
         <dd><span class="seat">12月25日（金）まで</span></dd>
-        <dt>特典</dt>
-        <dd><span class="seat">締切までの申込で、冬期講習の費用が8,000円OFF</span><br>講習のあとも続ける場合は、さらに入塾月の授業料30%OFF</dd>
         <dt>定員</dt>
         <dd><span class="seat">受講枠に限りがあります</span> ／ 一人ひとりの個別管理</dd>
       </dl>
+      <div class="offer-card">
+        <p class="oc-dl"><span>12月25日（金）までの申込で</span><span class="oc-left js-dl"></span></p>
+        <p class="oc-main"><span class="oc-lbl">冬期講習の費用が</span><span class="oc-big"><b class="oc-num">12,000</b><span class="oc-unit">円OFF</span></span></p>
+        <p class="oc-plus"><span class="oc-pl">さらに</span><span>講習のあとも続けると、入塾月の授業料が<b>30%OFF</b></span></p>
+      </div>
       <div class="hero-cta">
         <a class="btn btn--cta" href="#apply"><span class="free">無料</span>冬期講習の相談を申し込む</a>
         <a class="btn btn--line js-line" href="https://lin.ee/Wj5CcNS" target="_blank" rel="noopener">LINEで相談する</a>
-        <p><b>12月25日（金）までの申込で8,000円OFF</b> ／ 受講枠に限りがあります ／ 相談だけ・講習だけでも大丈夫です</p>
+        <p><b>受講枠に限りがあります</b> ／ 相談だけ・講習だけでも大丈夫です</p>
       </div>
     </div>
   </div>
@@ -771,6 +807,23 @@ footer a{color:#fff}
   </div>
 </section>
 
+<!-- 申込ブロック -->
+<aside class="mid-cta" aria-label="冬期講習のお申し込み">
+  <div class="wrap">
+    <p class="mc-lead">この冬、つまずいた単元から<br>一緒に直していきませんか。</p>
+    <div class="offer-card">
+      <p class="oc-dl"><span>12月25日（金）までの申込で</span><span class="oc-left js-dl"></span></p>
+      <p class="oc-main"><span class="oc-lbl">冬期講習の費用が</span><span class="oc-big"><b class="oc-num">12,000</b><span class="oc-unit">円OFF</span></span></p>
+      <p class="oc-plus"><span class="oc-pl">さらに</span><span>講習のあとも続けると、入塾月の授業料が<b>30%OFF</b></span></p>
+    </div>
+    <div class="mc-side">
+      <a class="btn btn--cta" href="#apply"><span class="free">無料</span>冬期講習の相談を申し込む</a>
+      <a class="btn btn--line js-line" href="https://lin.ee/Wj5CcNS" target="_blank" rel="noopener">LINEで相談する</a>
+      <p class="mc-tel">お電話でも受け付けています<br><a href="tel:0254429042">0254-42-9042</a><br>平日15:00〜21:00 ／ 土13:00〜21:00</p>
+    </div>
+  </div>
+</aside>
+
 <!-- 成績が上がる理由 -->
 <section class="sec sec--gray key" aria-labelledby="key-title">
   <div class="wrap">
@@ -808,6 +861,23 @@ footer a{color:#fff}
     </div>
   </div>
 </section>
+
+<!-- 申込ブロック -->
+<aside class="mid-cta" aria-label="冬期講習のお申し込み">
+  <div class="wrap">
+    <p class="mc-lead">まずは無料相談で、<br>今の状況をお聞かせください。</p>
+    <div class="offer-card">
+      <p class="oc-dl"><span>12月25日（金）までの申込で</span><span class="oc-left js-dl"></span></p>
+      <p class="oc-main"><span class="oc-lbl">冬期講習の費用が</span><span class="oc-big"><b class="oc-num">12,000</b><span class="oc-unit">円OFF</span></span></p>
+      <p class="oc-plus"><span class="oc-pl">さらに</span><span>講習のあとも続けると、入塾月の授業料が<b>30%OFF</b></span></p>
+    </div>
+    <div class="mc-side">
+      <a class="btn btn--cta" href="#apply"><span class="free">無料</span>冬期講習の相談を申し込む</a>
+      <a class="btn btn--line js-line" href="https://lin.ee/Wj5CcNS" target="_blank" rel="noopener">LINEで相談する</a>
+      <p class="mc-tel">お電話でも受け付けています<br><a href="tel:0254429042">0254-42-9042</a><br>平日15:00〜21:00 ／ 土13:00〜21:00</p>
+    </div>
+  </div>
+</aside>
 
 <!-- なぜ今 -->
 <section class="sec" aria-labelledby="why-title">
@@ -931,7 +1001,12 @@ footer a{color:#fff}
 
 <div class="band-cta">
   <div class="wrap">
-    <div class="t"><span class="offer offer--dl">12月25日（金）までの申込で8,000円OFF</span><span class="offer">続けると、さらに入塾月の授業料30%OFF</span><p><span class="nb">冬期講習の</span><b class="nb">受講枠には</b><b class="nb">限りがあります。</b><small>一人ひとりを個別に管理するため、お受けできる人数が限られています。お早めにご相談ください。<br>無料相談（1時間）・無料体験授業＆面談（1時間半）を受け付けています。</small></p></div>
+    <div class="t2"><p><span class="nb">冬期講習の</span><b class="nb">受講枠には</b><b class="nb">限りがあります。</b><small>一人ひとりを個別に管理するため、お受けできる人数が限られています。お早めにご相談ください。<br>無料相談（1時間）・無料体験授業＆面談（1時間半）を受け付けています。</small></p></div>
+    <div class="offer-card">
+      <p class="oc-dl"><span>12月25日（金）までの申込で</span><span class="oc-left js-dl"></span></p>
+      <p class="oc-main"><span class="oc-lbl">冬期講習の費用が</span><span class="oc-big"><b class="oc-num">12,000</b><span class="oc-unit">円OFF</span></span></p>
+      <p class="oc-plus"><span class="oc-pl">さらに</span><span>講習のあとも続けると、入塾月の授業料が<b>30%OFF</b></span></p>
+    </div>
     <div class="band-btns">
       <a class="btn btn--cta" href="#apply"><span class="free">無料</span>相談を申し込む</a>
       <a class="btn btn--line js-line" href="https://lin.ee/Wj5CcNS" target="_blank" rel="noopener">LINEで相談</a>
@@ -994,6 +1069,23 @@ footer a{color:#fff}
     </div>
   </div>
 </section>
+
+<!-- 申込ブロック -->
+<aside class="mid-cta" aria-label="冬期講習のお申し込み">
+  <div class="wrap">
+    <p class="mc-lead">相談だけ・講習だけでも大丈夫です。</p>
+    <div class="offer-card">
+      <p class="oc-dl"><span>12月25日（金）までの申込で</span><span class="oc-left js-dl"></span></p>
+      <p class="oc-main"><span class="oc-lbl">冬期講習の費用が</span><span class="oc-big"><b class="oc-num">12,000</b><span class="oc-unit">円OFF</span></span></p>
+      <p class="oc-plus"><span class="oc-pl">さらに</span><span>講習のあとも続けると、入塾月の授業料が<b>30%OFF</b></span></p>
+    </div>
+    <div class="mc-side">
+      <a class="btn btn--cta" href="#apply"><span class="free">無料</span>冬期講習の相談を申し込む</a>
+      <a class="btn btn--line js-line" href="https://lin.ee/Wj5CcNS" target="_blank" rel="noopener">LINEで相談する</a>
+      <p class="mc-tel">お電話でも受け付けています<br><a href="tel:0254429042">0254-42-9042</a><br>平日15:00〜21:00 ／ 土13:00〜21:00</p>
+    </div>
+  </div>
+</aside>
 
 <!-- 特長 -->
 <section class="sec" aria-labelledby="features-title">
@@ -1058,6 +1150,23 @@ footer a{color:#fff}
   </div>
 </section>
 
+<!-- 申込ブロック -->
+<aside class="mid-cta" aria-label="冬期講習のお申し込み">
+  <div class="wrap">
+    <p class="mc-lead">受講枠に限りがあります。<br>お早めにご相談ください。</p>
+    <div class="offer-card">
+      <p class="oc-dl"><span>12月25日（金）までの申込で</span><span class="oc-left js-dl"></span></p>
+      <p class="oc-main"><span class="oc-lbl">冬期講習の費用が</span><span class="oc-big"><b class="oc-num">12,000</b><span class="oc-unit">円OFF</span></span></p>
+      <p class="oc-plus"><span class="oc-pl">さらに</span><span>講習のあとも続けると、入塾月の授業料が<b>30%OFF</b></span></p>
+    </div>
+    <div class="mc-side">
+      <a class="btn btn--cta" href="#apply"><span class="free">無料</span>冬期講習の相談を申し込む</a>
+      <a class="btn btn--line js-line" href="https://lin.ee/Wj5CcNS" target="_blank" rel="noopener">LINEで相談する</a>
+      <p class="mc-tel">お電話でも受け付けています<br><a href="tel:0254429042">0254-42-9042</a><br>平日15:00〜21:00 ／ 土13:00〜21:00</p>
+    </div>
+  </div>
+</aside>
+
 <!-- 概要 -->
 <section class="sec" aria-labelledby="info-title">
   <div class="wrap">
@@ -1076,7 +1185,7 @@ footer a{color:#fff}
           <tr><th>日程</th><td>受講する日と回数は、面談で予定に合わせて決めます</td></tr>
           <tr><th>申込締切</th><td>12月25日（金）（受講枠が埋まり次第、締め切ります）</td></tr>
           <tr><th>定員</th><td>受講枠に限りがあります（お早めにご相談ください）</td></tr>
-          <tr><th>特典</th><td>12月25日（金）までのお申し込みで、冬期講習の費用が8,000円OFF<br>講習のあとご入塾の場合、さらに入塾月の授業料30%OFF</td></tr>
+          <tr><th>特典</th><td>12月25日（金）までのお申し込みで、冬期講習の費用が12,000円OFF<br>講習のあとご入塾の場合、さらに入塾月の授業料30%OFF</td></tr>
           <tr><th>場所</th><td>新発田市豊町2-10-23 ダイヤパレスライブステーション1階</td></tr>
         </table>
         <div class="cal">
@@ -1108,7 +1217,7 @@ footer a{color:#fff}
     <div class="faq">
       <details><summary><span class="q">Q</span>高1から大学受験の準備は早すぎませんか？<span class="pm" aria-hidden="true"></span></summary><div class="a"><span class="a-mark">A</span><p>早すぎることはありません。共通テストは範囲が広く、高3から始めると対策の時間が足りなくなりがちです。高1・高2のうちのほうが、前の単元まで戻って直す時間をとれます。つまずきが小さいうちに直しておくことが、いちばん負担の少ない受験準備です。</p></div></details>
       <details><summary><span class="q">Q</span>料金はいくらですか？<span class="pm" aria-hidden="true"></span></summary><div class="a"><span class="a-mark">A</span><p>学年や受講する回数によって変わるため、無料相談のときにご案内します。勉強のガイダンス費用も含めて、受講前にすべてお伝えします。</p></div></details>
-      <details><summary><span class="q">Q</span>冬期講習だけの受講でもいいですか？<span class="pm" aria-hidden="true"></span></summary><div class="a"><span class="a-mark">A</span><p>はい、講習だけでも受講できます。12月25日（金）までのお申し込みで、冬期講習の費用が8,000円OFFになります。講習のあとに続ける場合は、さらに入塾月の授業料が30%OFFになります。</p></div></details>
+      <details><summary><span class="q">Q</span>冬期講習だけの受講でもいいですか？<span class="pm" aria-hidden="true"></span></summary><div class="a"><span class="a-mark">A</span><p>はい、講習だけでも受講できます。12月25日（金）までのお申し込みで、冬期講習の費用が12,000円OFFになります。講習のあとに続ける場合は、さらに入塾月の授業料が30%OFFになります。</p></div></details>
       <details><summary><span class="q">Q</span>学校の冬休みの課題も見てもらえますか？<span class="pm" aria-hidden="true"></span></summary><div class="a"><span class="a-mark">A</span><p>課題が不安な方は、授業の中でも見ます。課題を進める時間をとるプランもあるので、面談でご相談ください。</p></div></details>
       <details><summary><span class="q">Q</span>苦手な1教科だけでも受講できますか？<span class="pm" aria-hidden="true"></span></summary><div class="a"><span class="a-mark">A</span><p>できます。個別管理なので、教科も内容も一人ひとりに合わせて決めます。</p></div></details>
       <details><summary><span class="q">Q</span>部活や学校の予定があっても通えますか？<span class="pm" aria-hidden="true"></span></summary><div class="a"><span class="a-mark">A</span><p>受講する日と回数は面談で決めるので、部活や学校の予定に合わせてご相談ください。</p></div></details>
@@ -1123,6 +1232,11 @@ footer a{color:#fff}
     <div class="apply-left">
       <p class="label">お申し込み</p>
       <h2 class="h2" id="apply-title">冬期講習の<br><em>無料相談</em>を申し込む</h2>
+      <div class="offer-card">
+        <p class="oc-dl"><span>12月25日（金）までの申込で</span><span class="oc-left js-dl"></span></p>
+        <p class="oc-main"><span class="oc-lbl">冬期講習の費用が</span><span class="oc-big"><b class="oc-num">12,000</b><span class="oc-unit">円OFF</span></span></p>
+        <p class="oc-plus"><span class="oc-pl">さらに</span><span>講習のあとも続けると、入塾月の授業料が<b>30%OFF</b></span></p>
+      </div>
       <p class="q">前は解けなかった一問を、<br>今度は自分の力で。</p>
       <p>LINE・お問い合わせページ・お電話で受け付けています。冬期講習の申込締切は12月25日（金）です。受講枠に限りがあるため、埋まり次第締め切ります。お申し込みのあと、SCアカデミーからご連絡して日時をご相談します。</p>
       <div class="line-box">
@@ -1179,6 +1293,7 @@ footer a{color:#fff}
 </footer>
 
 <div class="fixed-cta" id="fixed-cta">
+  <p class="fc-offer">12月25日（金）までの申込で <b>12,000円OFF</b></p>
   <a class="tel-mini" href="tel:0254429042">電話<br>する</a>
   <a class="line-mini js-line" href="https://lin.ee/Wj5CcNS" target="_blank" rel="noopener">LINE</a>
   <a class="btn btn--cta" href="#apply"><span class="free">無料</span>相談を申し込む</a>
@@ -1188,6 +1303,12 @@ footer a{color:#fff}
 /* LINE公式アカウントの友だち追加URLをここに入れると、すべてのLINEボタンがそこへ移動します */
 const LINE_URL = "https://lin.ee/Wj5CcNS";
 if (LINE_URL) document.querySelectorAll('.js-line').forEach(a=>{a.href=LINE_URL;a.target='_blank';a.rel='noopener';});
+
+/* 申込締切までの日数 */
+(()=>{const t=new Date();t.setHours(0,0,0,0);
+  const d=Math.round((new Date(2026,11,25)-t)/864e5);
+  const s=d>0?`締切まで あと${d}日`:(d===0?'本日締切':'');
+  document.querySelectorAll('.js-dl').forEach(el=>el.textContent=s);})();
 
 /* 開講までの日数 */
 (()=>{const el=document.getElementById('countdown');if(!el)return;
